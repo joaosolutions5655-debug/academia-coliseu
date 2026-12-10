@@ -287,8 +287,8 @@ function Index() {
       {/* ---------- hero ---------- */}
       <section id="topo" className="relative overflow-hidden pt-28 pb-16 md:pt-36">
         <div ref={parallaxRef} className="absolute inset-0 -z-10">
-          <img src={HERO_IMG} alt="Treino na Academia Coliseu" className="h-full w-full object-cover opacity-40" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-background" />
+          <img src={HERO_IMG} alt="Treino na Academia Coliseu" className="h-full w-full object-cover opacity-90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-background" />
         </div>
         <div className="mx-auto w-[min(1180px,100%-40px)]">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/60 px-4 py-2 text-sm font-semibold text-white">
