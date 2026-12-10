@@ -10,9 +10,14 @@ export function useReveal<T extends HTMLElement>() {
       (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } }),
       { threshold: 0.12 },
     );
-    el.querySelectorAll(".reveal").forEach((n) => io.observe(n));
-    if (el.classList.contains("reveal")) io.observe(el);
-    return () => io.disconnect();
+    const observeAll = () => {
+      el.querySelectorAll(".reveal").forEach((n) => io.observe(n));
+      if (el.classList.contains("reveal")) io.observe(el);
+    };
+    observeAll();
+    const mo = new MutationObserver(observeAll);
+    mo.observe(el, { childList: true, subtree: true });
+    return () => { io.disconnect(); mo.disconnect(); };
   }, []);
   return ref;
 }
@@ -25,17 +30,21 @@ export function useCounter(target: number, decimals = 0) {
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) { setVal(target); return; }
-    const io = new IntersectionObserver(([e]) => {
-      if (!e?.isIntersecting) return;
-      io.disconnect();
-      const start = performance.now();
-      const step = (t: number) => {
-        const p = Math.min(1, (t - start) / 1600);
-        setVal(target * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e?.isIntersecting) return;
+        io.disconnect();
+        const start = performance.now();
+        const step = (t: number) => {
+          const p = Math.min(1, (t - start) / 2000);
+          if (p >= 1) { setVal(target); return; }
+          setVal(target * (1 - Math.pow(1 - p, 3)));
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      },
+      { threshold: 0.3 },
+    );
     io.observe(el);
     return () => io.disconnect();
   }, [target]);

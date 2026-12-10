@@ -154,6 +154,7 @@ function Index() {
 
   const openNow = useOpenNow();
   const revealRef = useReveal<HTMLDivElement>();
+  const footerRevealRef = useReveal<HTMLElement>();
   const parallaxRef = useParallax(0.18);
   const c25 = useCounter(25);
   const c9 = useCounter(9);
@@ -361,12 +362,12 @@ function Index() {
       </section>
 
       {/* ---------- marquee ---------- */}
-      <div className="overflow-hidden bg-primary py-3" aria-hidden="true">
+      <div className="overflow-hidden border-y-4 border-black/20 bg-primary py-5" aria-hidden="true">
         <div className="marquee flex w-max">
-          {[0, 1].map((copy) => (
+          {[0, 1, 2, 3].map((copy) => (
             <div key={copy} className="flex shrink-0">
               {MODS.map((m) => (
-                <span key={`${copy}-${m.nome}`} className="px-4 font-display text-xl font-bold tracking-wide text-black uppercase">
+                <span key={`${copy}-${m.nome}`} className="px-6 font-display text-2xl font-bold tracking-wide whitespace-nowrap text-black uppercase md:text-3xl">
                   {m.nome} ◆
                 </span>
               ))}
@@ -380,7 +381,7 @@ function Index() {
         <section className="mx-auto w-[min(1180px,100%-40px)] py-20">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <figure className="reveal relative overflow-hidden rounded-3xl">
-              <img src={ESTRUTURA_IMG} alt="Área de máquinas da Academia Coliseu" className="h-[520px] w-full object-cover" />
+              <img src={ESTRUTURA_IMG} alt="Área de máquinas da Academia Coliseu" className="kenburns h-[520px] w-full object-cover" />
               <figcaption className="absolute inset-x-4 bottom-4 flex items-center gap-4 rounded-2xl bg-black/80 p-4 text-white backdrop-blur">
                 <b className="font-display text-3xl text-primary-glow">4,9 ★</b>
                 <span className="text-sm text-white/80">Quem treina, recomenda — nota 4,9 no Google em 60 avaliações.</span>
@@ -459,15 +460,19 @@ function Index() {
               ))}
             </div>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {modsVisiveis.map((m) => {
+              {modsVisiveis.map((m, i) => {
                 const Icon = m.icon;
                 return (
-                  <article key={m.nome} className="reveal group relative min-h-56 overflow-hidden rounded-2xl border border-border bg-card">
+                  <article
+                    key={m.nome}
+                    style={{ transitionDelay: `${(i % 3) * 130}ms` }}
+                    className="reveal card-lift group relative min-h-56 overflow-hidden rounded-2xl border border-border bg-card hover:shadow-glow"
+                  >
                     <img
                       src={galImg(m.img)}
                       alt={m.nome}
                       loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-500 group-hover:scale-105"
+                      className="kenburns absolute inset-0 h-full w-full object-cover opacity-70 transition duration-500 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
                     <span className="absolute top-4 left-4 rounded-full bg-black/70 px-3 py-1 text-xs font-bold tracking-widest text-primary-glow uppercase backdrop-blur">
@@ -504,8 +509,8 @@ function Index() {
               ["100%", "Sala de ergometria climatizada", "Esteiras e bikes em ambiente climatizado para o seu cardio render em qualquer clima."],
               ["17h", "De treino por dia", "De segunda a sexta, das 5h às 22h: antes do trabalho, no almoço ou à noite, você escolhe."],
               ["Grátis", "Avaliação física", "Circunferências medidas sem custo para você enxergar sua evolução mês a mês."],
-            ].map(([n, t, d]) => (
-              <div key={t} className="reveal rounded-2xl border border-border bg-card p-6">
+            ].map(([n, t, d], i) => (
+              <div key={t} style={{ transitionDelay: `${(i % 4) * 120}ms` }} className="reveal card-lift rounded-2xl border border-border bg-card p-6 hover:shadow-glow">
                 <b className="font-display text-5xl font-bold text-primary">{n}</b>
                 <h3 className="mt-2 font-display text-2xl font-bold tracking-wide">{t}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{d}</p>
@@ -513,7 +518,7 @@ function Index() {
             ))}
           </div>
           <div className="reveal mt-4 grid overflow-hidden rounded-2xl border border-border bg-card md:grid-cols-2">
-            <img src={galImg(6)} alt="Treino funcional na Coliseu" className="h-64 w-full object-cover md:h-full" />
+            <img src={galImg(6)} alt="Treino funcional na Coliseu" className="kenburns h-64 w-full object-cover md:h-full" />
             <div className="p-6 md:p-8">
               <h3 className="font-display text-3xl font-bold tracking-wide">Eventos todo mês</h3>
               <p className="mt-2 font-semibold text-primary">Circuito Funcional Beach e muito mais</p>
@@ -544,13 +549,18 @@ function Index() {
               </p>
             </div>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {FOTOS.map((f) => (
-                <figure key={f.title} className="reveal group relative h-96 overflow-hidden rounded-2xl">
+              {FOTOS.map((f, i) => (
+                <figure
+                  key={f.title}
+                  style={{ transitionDelay: `${(i % 3) * 130}ms` }}
+                  className="reveal card-lift group relative h-96 overflow-hidden rounded-2xl hover:shadow-glow"
+                >
                   <img
                     src={galImg(f.img)}
                     alt={f.title}
                     loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    style={{ animationDelay: `${i * 1.2}s` }}
+                    className="kenburns absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110"
                   />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 to-transparent p-5 pt-14">
                     <b className="block font-display text-2xl font-bold tracking-wide text-white uppercase">{f.title}</b>
@@ -672,13 +682,14 @@ function Index() {
               </p>
             </div>
             <div className="mt-10 grid gap-4 lg:grid-cols-3">
-              {PLANOS.map((p) => {
+              {PLANOS.map((p, i) => {
                 const destaque = p.name === "Trimestral";
                 const beneficios = BENEFICIOS[p.name] ?? [];
                 return (
                   <article
                     key={p.name}
-                    className={`reveal relative rounded-2xl border bg-card p-7 ${
+                    style={{ transitionDelay: `${i * 130}ms` }}
+                    className={`reveal card-lift relative rounded-2xl border bg-card p-7 hover:shadow-glow ${
                       destaque ? "border-primary shadow-glow" : "border-border"
                     }`}
                   >
@@ -899,8 +910,12 @@ function Index() {
               Perguntas <span className="text-primary">frequentes</span>
             </h2>
             <div className="mt-8 grid gap-3">
-              {FAQ.map((f) => (
-                <details key={f.q} className="group rounded-2xl border border-border bg-card p-5">
+              {FAQ.map((f, i) => (
+                <details
+                  key={f.q}
+                  style={{ transitionDelay: `${i * 90}ms` }}
+                  className="reveal group rounded-2xl border border-border bg-card p-5"
+                >
                   <summary className="cursor-pointer list-none font-bold">
                     {f.q}
                     <span className="float-right text-primary transition group-open:rotate-180">⌄</span>
@@ -914,8 +929,8 @@ function Index() {
       </div>
 
       {/* ---------- footer ---------- */}
-      <footer className="border-t border-border bg-black/60 py-12">
-        <div className="mx-auto grid w-[min(1180px,100%-40px)] gap-10 md:grid-cols-3">
+      <footer ref={footerRevealRef} className="border-t border-border bg-black/60 py-12">
+        <div className="reveal mx-auto grid w-[min(1180px,100%-40px)] gap-10 md:grid-cols-3">
           <div>
             <span className="flex items-center gap-3">
               <img src={LOGO_DATA_URI} alt="Academia Coliseu" className="h-11 w-11 rounded-lg object-cover" />
@@ -961,7 +976,7 @@ function Index() {
             </ul>
           </div>
         </div>
-        <p className="mx-auto mt-10 w-[min(1180px,100%-40px)] border-t border-white/10 pt-6 text-center text-xs text-white/50">
+        <p className="reveal mx-auto mt-10 w-[min(1180px,100%-40px)] border-t border-white/10 pt-6 text-center text-xs text-white/50">
           © 2026 Academia Coliseu Fit Center · Todos os direitos reservados · Ponto Novo · Aracaju · Sergipe
         </p>
       </footer>
@@ -972,7 +987,7 @@ function Index() {
         target="_blank"
         rel="noreferrer"
         aria-label="Falar no WhatsApp"
-        className="fixed right-5 bottom-5 z-50 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-5 font-bold text-primary-foreground shadow-glow transition hover:brightness-110"
+        className="float-y fixed right-5 bottom-5 z-50 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-5 font-bold text-primary-foreground shadow-glow transition hover:brightness-110"
       >
         <MessageCircle size={20} /> Falar no WhatsApp
       </a>
